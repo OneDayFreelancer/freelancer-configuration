@@ -6,7 +6,7 @@ services:
     ports:
       - "80:80"     # HTTP
       - "443:443"   # HTTPS
-      - "81:81"     # Admin UI (cierra con firewall tras configurar)
+      - "127.0.0.1:81:81"     # Admin UI (cierra con firewall tras configurar)
     environment:
       TZ: America/Lima
       DISABLE_IPV6: "true"
