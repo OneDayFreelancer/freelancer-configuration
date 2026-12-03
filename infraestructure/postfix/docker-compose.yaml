@@ -16,11 +16,14 @@ services:
       DKIM_AUTOGENERATE: "1"
       DKIM_SELECTOR: "mail"
       POSTFIX_inet_protocols: "ipv4"
+      POSTFIX_smtpd_tls_cert_file: /etc/postfix/smtp-tls/smtp-relay.crt
+      POSTFIX_smtpd_tls_key_file: /etc/postfix/smtp-tls/smtp-relay.key
     networks:
       - proxy
     volumes:
       - ./dkim-keys:/etc/opendkim/keys
       - postfix-spool:/var/spool/postfix
+      - ./smtp-tls:/etc/postfix/smtp-tls:ro
 volumes:
   postfix-spool:
 
